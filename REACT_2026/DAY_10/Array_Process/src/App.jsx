@@ -1,5 +1,6 @@
 
 import AppRoute from "./route/AppRoute"
+import TaskRoute from "./route/TaskRoute"
 
 
 const App = () => {
@@ -7,6 +8,7 @@ const App = () => {
     <>
     <div>
       <AppRoute/>
+      <TaskRoute/>
       
     </div>
     </>
