@@ -1,8 +1,18 @@
-import React from 'react'
+import { useContext } from "react"
 
 const About = () => {
   return (
-    <div>About</div>
+  <>
+  
+  const {theme} = useContext(ThemeContext)
+
+  <div>
+    <h1>
+      About
+    </h1>
+  </div>
+  
+  </>
   )
 }
 
