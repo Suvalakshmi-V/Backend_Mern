@@ -3,20 +3,18 @@ import { useState, useEffect, useMemo } from "react";
 
 const Task1 = () => {
 
-    const [products, setProducts] = useState([]);
-    const [search, setSearch] = useState("");
-    const [category, setCategory] = useState("");
-    const [loading, setLoading] = useState(true);
-
+    const [products, setProducts] = useState([])
+    const [search, setSearch] = useState("")
+    const [category, setCategory] = useState("")
+    const [loading, setLoading] = useState(true)
+    
     useEffect(() => {
 
         const fetchProducts = async () => {
 
             try {
 
-                const response = await fetch(
-                    "https://dummyjson.com/products?limit=100"
-                );
+                const response = await fetch("https://dummyjson.com/products?limit=100")
 
                 if (!response.ok) {
                     throw new Error("Failed to fetch products");
@@ -42,81 +40,65 @@ const Task1 = () => {
 
     }, []);
 
-    const categories = [
-        ...new Set(products.map((product) => product.category))
-    ];
+    const categories = [...new Set(products.map((product) => product.category))]
 
     const filteredProducts = useMemo(() => {
 
         return products.filter((product) => {
 
-            const matchSearch = product.title
-                .toLowerCase()
-                .includes(search.toLowerCase());
+            const matchSearch = product.title.toLowerCase().includes(search.toLowerCase())
 
-            const matchCategory =
-                category === "" || product.category === category;
+            const matchCategory = category === "" || product.category === category
 
             return matchSearch && matchCategory;
 
-        });
+        })
 
-    }, [products, search, category]);
+    }, [products, search, category])
 
     return (
 
+       <>
+       
         <div>
 
-            <h1 className="text-2xl font-bold mb-5">
-                Product Search and Filter
-            </h1>
-
+            <h1 className="text-2xl font-bold mb-5">Product Search and Filter</h1>
+                
             <div className="flex gap-4 mb-6 flex-wrap">
 
-                <input
-                    type="text"
-                    placeholder="Search products..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="border p-2 rounded w-64"
-                />
+                <input type="text" placeholder="Search products..." value={search}
 
-                <select
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    className="border p-2 rounded"
-                >
+                onChange={(e) => setSearch(e.target.value)} className="border p-2 rounded w-64 " />
+
+                <select value={category} onChange={(e) => setCategory(e.target.value)} className="border p-2 rounded" >
 
                     <option value="">All Categories</option>
 
                     {categories.map((item) => (
 
-                        <option key={item} value={item}>
-                            {item}
-                        </option>
+                        <option key={item} value={item}>{item}</option>
 
                     ))}
 
                 </select>
 
             </div>
-            
-            {loading ? (<p>Loading products...</p> ) : filteredProducts.length === 0 ? (<p>No products found</p>) :
 
-             ( <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            {loading ? ( <p>Loading products...</p>) : filteredProducts.length === 0 ?(<p>No products found</p>) :
+                 (<div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5">
 
                     {filteredProducts.map((product) => (
 
-                        <div key={product.id} className="border rounded-lg p-4">
-                                             
-                            <img src={product.thumbnail}alt={product.title} className="w-full h-40 object-contain"/>
+                        <div key={product.id} className="border rounded-lg p-4" >
 
-                            <h2 className="font-semibold mt-3"> {product.title}</h2>
+                            <img src={product.thumbnail} alt={product.title} className="w-full h-40 object-contain"/>
+
+                            <h2 className="font-semibold mt-3">{product.title}</h2>
                             
-                            <p className="text-gray-600"> {product.category} </p>
-                           
-                            <p className="font-bold mt-2"> ${product.price}  </p>
+                            <p className="text-gray-600">{product.category}</p>
                           
+                            <p className="font-bold mt-2"> ${product.price} </p>
+
                         </div>
 
                     ))}
@@ -127,6 +109,8 @@ const Task1 = () => {
 
         </div>
 
+       
+       </>
     );
 
 };

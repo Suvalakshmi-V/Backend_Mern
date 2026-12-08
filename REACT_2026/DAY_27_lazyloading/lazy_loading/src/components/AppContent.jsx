@@ -1,14 +1,13 @@
 
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom"
+import { useTheme } from "../context/ThemeContext"; 
 
-import NavBar from "./components/NavBar";
-
-import Task1 from "./tasks/Task1";
-import Task2 from "./tasks/Task2";
-import Task3 from "./tasks/Task3"
-import Task4 from "./tasks/Task4"
-import Task5 from "./tasks/Task5"
-
+import NavBar from "./NavBar";
+import Task1 from "../tasks/Task1";
+import Task2 from "../tasks/Task2";
+import Task3 from "../tasks/Task3";
+import Task4 from "../tasks/Task4";
+import Task5 from "../tasks/Task5";
 
 const AppContent = () => {
 
@@ -18,11 +17,7 @@ const AppContent = () => {
 
         <>
         
-        <div className={`min-h-screen ${
-            theme === "dark"
-                ? "bg-gray-950 text-white"
-                : "bg-white text-gray-900"
-        }`}>
+        <div className={`min-h-screen ${ theme === "dark"? "bg-gray-950 text-white": "bg-white text-gray-900" }`}>
 
                 <NavBar />
 
