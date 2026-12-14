@@ -1,19 +1,19 @@
-export const sum = (a,b) =>{
+import http from 'http'
+import { add, greet, multiply, numType, sub } from './control/task.js'
 
-    sum (a+b)
+const port = 3000
+const app = http.createServer()
 
-}
+console.log(add(34,78))
+console.log(sub(78,65))
+console.log(multiply(78,76))
+console.log(numType(8122000))
 
-export const loop = (...num) =>{
-    for(let i=0; i<num.length; i++){
-        sum += num[1]
-    }
-    console.log(sum)
+console.log(greet("Suvalakshmi"))
 
-}
+app.listen(port,()=>{
+    console.log("Welcome to the Node.js!")
 
-export const arr = ([a,b,c]) => {
-
-sum [a+b+c]
-
-}
+    console.log(`Server run on http://localhost:${port}`)
+})
+ 

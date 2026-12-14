@@ -114,7 +114,7 @@ const Task1 = () => {
 </form>
 
 <div className=''>
-  <table border={"2"} >
+  <table >
 
   <thead className=''>
     <tr><th>S.no</th><th>Name</th><th>Email</th>

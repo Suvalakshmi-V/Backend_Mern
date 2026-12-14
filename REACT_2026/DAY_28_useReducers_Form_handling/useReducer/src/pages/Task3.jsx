@@ -1,8 +1,22 @@
 import React from 'react'
 
 const Task3 = () => {
+
+   const fetchApi = async() =>{
+
+    try {
+
+    }catch(){
+      
+    }
+   }
+
   return (
-    <div>Task3</div>
+   <>
+   
+   
+   
+   </>
   )
 }
 
